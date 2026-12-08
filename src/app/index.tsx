@@ -8,11 +8,13 @@ import {
   View,
 } from 'react-native';
 
+import MenuCard from '../components/MenuCard';
+
 const menuItems = [
-  { id: '1', name: 'Chicken Burger', price: 180 },
-  { id: '2', name: 'Zinger Burger', price: 220 },
+  { id: '1', name: 'Chicken Burger', price: 180, details: 'Juicy chicken patty' },
+  { id: '2', name: 'Zinger Burger', price: 220, details: 'Crispy zinger with sauce' },
   { id: '3', name: 'French Fries', price: 100 },
-  { id: '4', name: 'Club Sandwich', price: 200 },
+  { id: '4', name: 'Club Sandwich', price: 200, details: 'Fresh vegetable sandwich' },
   { id: '5', name: 'Cold Coffee', price: 120 },
 ];
 
@@ -31,25 +33,21 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-
       <Text style={styles.title}>Campus Bites Cafe</Text>
-      <Text style={styles.count}>5 items on the menu</Text>
+      <Text style={styles.count}>
+        {menuItems.length} items on the menu
+      </Text>
 
       <FlatList
         data={menuItems}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.item}>
-            <Text style={styles.itemName}>{item.name}</Text>
-            <Text style={styles.price}>Rs. {item.price}</Text>
-
-            <TouchableOpacity
-              style={styles.addButton}
-              onPress={() => handleAddToOrder(item)}
-            >
-              <Text style={styles.buttonText}>Add to Order +</Text>
-            </TouchableOpacity>
-          </View>
+          <MenuCard
+            name={item.name}
+            price={item.price}
+            details={item.details}
+            onPress={() => handleAddToOrder(item)}
+          />
         )}
         ListEmptyComponent={
           <Text style={styles.empty}>No items found</Text>
@@ -59,16 +57,12 @@ export default function Index() {
       <View style={styles.orderSection}>
         <Text style={styles.orderTitle}>Your Order</Text>
 
-        {order.length === 0 ? (
-          <Text style={styles.emptyOrder}>No items added yet</Text>
-        ) : (
-          order.map((item, index) => (
-            <View style={styles.orderRow} key={index}>
-              <Text style={styles.orderText}>{item.name}</Text>
-              <Text style={styles.orderText}>Rs. {item.price}</Text>
-            </View>
-          ))
-        )}
+        {order.map((item, index) => (
+          <View style={styles.orderRow} key={index}>
+            <Text style={styles.orderText}>{item.name}</Text>
+            <Text style={styles.orderText}>Rs. {item.price}</Text>
+          </View>
+        ))}
 
         <View style={styles.summary}>
           <Text style={styles.summaryText}>Items: {order.length}</Text>
@@ -82,7 +76,6 @@ export default function Index() {
           <Text style={styles.buttonText}>Clear Order</Text>
         </TouchableOpacity>
       </View>
-
     </View>
   );
 }
@@ -105,36 +98,6 @@ const styles = StyleSheet.create({
     color: '#765333',
     marginBottom: 8,
   },
-  item: {
-    backgroundColor: '#FFFFFF',
-    padding: 7,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#E2D5C4',
-    marginBottom: 6,
-  },
-  itemName: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#493421',
-  },
-  price: {
-    fontSize: 12,
-    color: '#765333',
-    marginTop: 2,
-    marginBottom: 4,
-  },
-  addButton: {
-    backgroundColor: '#765333',
-    padding: 5,
-    borderRadius: 5,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: 'bold',
-  },
   empty: {
     textAlign: 'center',
     marginTop: 20,
@@ -152,11 +115,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#493421',
     marginBottom: 4,
-  },
-  emptyOrder: {
-    fontSize: 11,
-    color: '#765333',
-    marginBottom: 5,
   },
   orderRow: {
     flexDirection: 'row',
@@ -187,5 +145,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 6,
   },
+  buttonText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
 });
-
